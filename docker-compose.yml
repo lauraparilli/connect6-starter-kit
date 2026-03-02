@@ -1,0 +1,33 @@
+services:
+  servidor:
+    image: lrprll/connect6-server:latest
+    ports:
+      - "8080:8080"
+    networks:
+      - game-network
+
+  ia-1:
+    image: lrprll/ia-aleatoria:latest
+    restart: always
+    environment:
+      - SERVER_ADDR=servidor:50051
+      - TEAM_NAME=Bot_Aleatorio_1
+    depends_on:
+      - servidor
+    networks:
+      - game-network
+
+  ia-2:
+    image: lrprll/ia-aleatoria:latest
+    restart: always
+    environment:
+      - SERVER_ADDR=servidor:50051
+      - TEAM_NAME=Bot_Aleatorio_2
+    depends_on:
+      - servidor
+    networks:
+      - game-network
+
+networks:
+  game-network:
+    driver: bridge
